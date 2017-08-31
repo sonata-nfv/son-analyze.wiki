@@ -54,3 +54,8 @@ foo@bar:/tmp$ docker ps
 CONTAINER ID        IMAGE                        COMMAND                  CREATED             STATUS              PORTS                    NAMES
 fc97070a1f4f        son-analyze-scikit:latest    "tini -- start-not..."   57 seconds ago      Up 56 seconds       0.0.0.0:8888->8888/tcp   awesome_brahmagupta
 ```
+
+
+# Accessing the `son-analyze` environment
+
+[[images/Home.png]]
