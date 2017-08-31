@@ -58,4 +58,6 @@ fc97070a1f4f        son-analyze-scikit:latest    "tini -- start-not..."   57 sec
 
 # Accessing the `son-analyze` environment
 
+When browsing the displayed link, you will land on the jupyter home page:
+
 [ [[images/Home.png]] ](https://raw.githubusercontent.com/wiki/sonata-nfv/son-analyze/images/Home.png)
