@@ -1,1 +1,0 @@
-Welcome to the [son-analyze](https://github.com/sonata-nfv/son-analyze) wiki!. It contains documentation on the  [SONATA's](http://sonata-nfv.eu) `son-analyze` component, from how to use it to its architecture.
