@@ -58,4 +58,4 @@ fc97070a1f4f        son-analyze-scikit:latest    "tini -- start-not..."   57 sec
 
 # Accessing the `son-analyze` environment
 
-[[images/Home.png]]
+[ [[images/Home.png]] ](https://raw.githubusercontent.com/wiki/sonata-nfv/son-analyze/images/Home.png)
