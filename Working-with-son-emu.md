@@ -145,4 +145,6 @@ The metrics are now collected by the internal components of `son-monitor`.
 
 # Querying the metrics inside son-analyze
 
-v
+To fetch and work with the metrics of VNFs running in the SONATA emulator, you can look at:
+* [On Nbviwer - son-analyze & service's metrics within son-emu](https://nbviewer.jupyter.org/github/sonata-nfv/son-analyze/blob/master/son-scikit/src/son_scikit/resources/tutorials/Basic_quering_emulator.ipynb)
+* [On GitHub - son-analyze & service's metrics within son-emu](https://github.com/sonata-nfv/son-analyze/blob/master/son-scikit/src/son_scikit/resources/tutorials/Basic_quering_emulator.ipynb)
