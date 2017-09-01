@@ -1,10 +1,13 @@
+# Create the network topology
 
-
+Instantiate the topology with the following command and leave the terminal open: 
 ```
 sudo python2 utils/ci/topology_integration.py
 ```
 
+# Create the network service
 
+Prepare your network service by pushing the SONATA service package in `son-emu` using `son-access`.
 ```
 foo@bar:/tmp$ son-access --platform emu push --upload /tmp/eu.sonata-nfv.package.sonata-empty-service.0.1.son
 /tmp/eu.sonata-nfv.package.sonata-empty-service.0.1.son
@@ -13,7 +16,7 @@ SIGN = False
 Upload succeeded (201): '{\n    "error": null, \n    "service_uuid": "5476dc24-0585-4e90-b10e-74944479afcf", \n    "sha1": "bed74cb7d957196cfe7279a69e9928172613373e", \n    "size": 7186\n}\n'
 ```
 
-
+Then start the network service. The `son-emulator` will instantiate the various VNFs and chain them.
 ```
 foo@bar:/tmp$ son-access --platform emu push --deploy latest
 foo@bar:/tmp$ son-access --platform emu push --deploy latest
@@ -25,7 +28,12 @@ latest
 ```
 
 
+# Generating traffic
 
+For this tutorial, we generate manually some traffic between the VNFs.
+
+First open a terminal inside the `empty_vnf1` VNF running inside the `mn.empty_vnf1` Docker container.
+We list all interfaces then we start to ping to the `empty_vnf2` input interface:
 ```
 foo@bar:~$ docker exec -it mn.empty_vnf1 /bin/bash
 root@empty_vnf1:/# ip addr
@@ -57,8 +65,7 @@ PING 10.30.0.2 (10.30.0.2): 56 data bytes
 64 bytes from 10.30.0.2: icmp_seq=2 ttl=64 time=0.211 ms
 ```
 
-
-
+Same for the `empty_vnf2` VNF inside the `mn.empty_vnf2` container, where we ping the `empty_vnf1` output interface:
 ```
 foo@bar:~$ docker exec -it mn.empty_vnf2 /bin/bash
 root@empty_vnf2:/# ip addr
@@ -89,6 +96,10 @@ PING 10.30.0.1 (10.30.0.1): 56 data bytes
 ```
 
 
+# Start monitoring with son-monitor
+
+We use the `son-monitor` component to start gathering metrics on VNFs.
+First `son-monitor` has to be started:
 ```
 foo@bar:/tmp$ son-monitor init start
 INFO:son_monitor:son-monitor init
@@ -100,7 +111,7 @@ INFO:root:son-monitor started
 son-monitor started
 ```
 
-
+Then we push a monitoring descriptor (`msd`) in `son-monitor`:
 ```
 foo@bar:/tmp$ son-monitor msd -f b.yml start
 INFO:root:prometheus is already running
@@ -129,3 +140,9 @@ INFO:root:post new dashboard: <Response [200]>
 'msd metrics installed'
 end of EMU command: msd
 ```
+The metrics are now collected by the internal components of `son-monitor`.
+
+
+# Querying the metrics inside son-analyze
+
+v
