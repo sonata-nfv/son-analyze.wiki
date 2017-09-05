@@ -98,6 +98,43 @@ PING 10.30.0.1 (10.30.0.1): 56 data bytes
 
 # Start monitoring with son-monitor
 
+## Creating a msd file
+
+A `msd` file is needed to control `son-monitor`. It describes what metrics to gather.
+The `msd` used in this example is:
+```
+---
+service_name: "sonata-example"
+version: "0.1"
+author: "SONATA"
+description: "Monitor descriptor example"
+dashboard: "son-example"
+vnf_metrics:
+  - metric_type: "cpu"
+    description: "cpu load (%)"
+    vnf_ids:
+      - vnf: "empty_vnf1"
+      - vnf: "empty_vnf2"
+##
+## Metrics for an NSD link
+##
+nsd_links:
+  - metric_type: "packet_count"
+    description: "packet_count of links"
+    link_ids:
+      - description: "example tx traffic"
+        link_id: "link-12"
+        source: "empty_vnf1:output"
+        destination: "empty_vnf3:input"
+        direction: "tx"
+      - description: "example rx traffic"
+        link_id: "link-12"
+        source: "empty_vnf2:input"
+        destination: "empty_vnf1:output"
+        direction: "rx"
+```
+
+
 We use the `son-monitor` component to start gathering metrics on VNFs.
 First `son-monitor` has to be started:
 ```
