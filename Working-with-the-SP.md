@@ -1,6 +1,6 @@
 # Gathering metrics from the SONATA Service Platform
 
-Working with metrics coming from the SONATA Service Platform is only a simple modification of the [Working with son-emu tutorial](Working-with-son-emu.md)
+Working with metrics coming from the SONATA Service Platform is only a simple modification of the [Working with son-emu tutorial](Working-with-son-emu)
 
 
 
