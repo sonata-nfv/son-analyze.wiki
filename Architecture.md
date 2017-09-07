@@ -1,3 +1,5 @@
+# Son-analyze architecture
+
 `Son-analyze` is a command line tool for service developer to analyse their services' metrics.
 
 It is coded in Python and relies on Jupyter for the visualisation and pandas, scikit for the analysing framework.
