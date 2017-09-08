@@ -1,6 +1,6 @@
 Welcome to the [son-analyze](https://github.com/sonata-nfv/son-analyze) wiki!. It contains documentation on the  [SONATA's](http://sonata-nfv.eu) `son-analyze` component, from how to use it to its architecture.
 
-# Creating the `son-analyze environment`
+# Creating the `son-analyze` environment
 
 With `son-analyze`, the end-user can write notebook integrated to the SONATA's SP and emulator.
 To view and run these notebooks, a set of tools is necessary, the main one being [Jupyter](http://jupyter.org/).
